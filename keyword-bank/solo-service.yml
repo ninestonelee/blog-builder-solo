@@ -1,0 +1,54 @@
+# 1인 사업가 범용 키워드 시드
+category: solo-service
+last_updated: 2026-04-16
+
+keywords:
+  - keyword: "1인 사업 블로그"
+    intent: how-to
+    funnel_stage: interest
+    priority: high
+    competition: unknown
+    longtails:
+      - "1인 사업 블로그 시작"
+      - "혼자 블로그 운영"
+    last_used: null
+
+  - keyword: "개인 브랜딩"
+    intent: how-to
+    funnel_stage: interest
+    priority: high
+    competition: unknown
+    longtails:
+      - "개인 브랜딩 방법"
+      - "1인 브랜드 만들기"
+    last_used: null
+
+  - keyword: "고객 유치 방법"
+    intent: how-to
+    funnel_stage: comparison
+    priority: high
+    competition: unknown
+    longtails:
+      - "블로그로 고객 유치"
+      - "온라인 고객 확보"
+    last_used: null
+
+  - keyword: "프리랜서 마케팅"
+    intent: how-to
+    funnel_stage: interest
+    priority: medium
+    competition: unknown
+    longtails:
+      - "프리랜서 셀프 마케팅"
+      - "프리랜서 홍보 방법"
+    last_used: null
+
+  - keyword: "포트폴리오 만들기"
+    intent: how-to
+    funnel_stage: interest
+    priority: medium
+    competition: unknown
+    longtails:
+      - "온라인 포트폴리오"
+      - "블로그 포트폴리오"
+    last_used: null

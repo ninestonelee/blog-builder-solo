@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": ["Bash(node scripts/*)","Bash(set -a *)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "node scripts/hook-post-write.js \"$FILEPATH\""
+      }
+    ]
+  }
+}

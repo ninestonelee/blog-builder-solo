@@ -1,0 +1,22 @@
+{
+  "description": "1인 사업가 블로그 금칙어. quality-check.js가 사용.",
+  "last_updated": "TEMPLATE",
+  "categories": {
+    "superlatives": {
+      "reason": "네이버 저품질 트리거 + 과장",
+      "words": ["최고", "최저", "최상", "무조건", "100%", "절대", "완벽", "유일", "독보적"]
+    },
+    "ai_cliches": {
+      "reason": "AI 글 티가 나는 표현",
+      "words": ["다양한", "효과적인", "중요한", "핵심적인", "전반적인", "궁극적인", "혁신적인", "최적의"]
+    },
+    "solo_cliches": {
+      "reason": "1인 사업가 과장 표현",
+      "words": ["월 천만원", "퇴사 후 자유", "자유로운 삶", "누구나 가능", "쉽게 시작", "한 달 만에"]
+    },
+    "domain_specific": {
+      "reason": "업종별 추가 금칙어 (필요 시 직접 추가)",
+      "words": []
+    }
+  }
+}

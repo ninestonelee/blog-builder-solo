@@ -584,7 +584,7 @@ function renderPreviewHtml({ folder, title, meta, sections, images }) {
 
       <div class="card">
         <h2>🖼 이미지 ${images.length}장</h2>
-        <button class="download-all" onclick="downloadAll()">⬇ 4장 일괄 다운로드</button>
+        <button class="download-all" onclick="downloadAll()">⬇ ${images.length}장 일괄 다운로드</button>
         ${imagesHtml}
       </div>
 
@@ -594,7 +594,7 @@ function renderPreviewHtml({ folder, title, meta, sections, images }) {
         <label><input type="checkbox"><span>카테고리 선택</span></label>
         <label><input type="checkbox"><span>본문 단락 복사·붙여넣기 (위에서부터 순서대로)</span></label>
         <label><input type="checkbox"><span>표는 스마트에디터에서 직접 생성</span></label>
-        <label><input type="checkbox"><span>이미지 4장 본문에 업로드</span></label>
+        <label><input type="checkbox"><span>이미지 ${images.length}장 본문에 업로드</span></label>
         <label><input type="checkbox"><span>썸네일 = 대표 이미지로 등록</span></label>
         <label><input type="checkbox"><span>태그 10개 입력</span></label>
         <label><input type="checkbox"><span>맞춤법 검사</span></label>
@@ -819,7 +819,7 @@ async function main() {
   console.log(`\n💡 사용법:`);
   console.log(`   1. 메타데이터 카드에서 제목·태그 복사 → 스마트에디터에 입력`);
   console.log(`   2. 본문 섹션을 위에서부터 순서대로 "서식 포함 복사" → 붙여넣기`);
-  console.log(`   3. 이미지 4장 일괄 다운로드 → 본문에 업로드`);
+  console.log(`   3. 이미지 ${images.length}장 일괄 다운로드 → 본문에 업로드`);
   console.log(`   4. 체크리스트 따라가며 발행`);
 }
 

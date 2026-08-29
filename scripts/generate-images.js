@@ -16,11 +16,37 @@
  *     --points "p1|||p2|||p3" \
  *     --quote "..." \
  *     --steps "s1|||s2|||s3" \
- *     --output "output/folder/images"
+ *     --output "output/folder/images" \\
+ *     [--only thumbnail,quote-card]
  */
 
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// 생성할 이미지 종류. knowledge/image-config.json 으로 버전별 조정,
+// --only 플래그로 1회성 override. 설정이 없으면 4종 전부(기존 동작).
+const ALL_IMAGES = [
+  'thumbnail',
+  'infographic',
+  'quote-card',
+  'process',
+  'ig-story',      // 9:16 인스타 스토리
+  'carousel-cover', // 1:1 캐러셀 커버
+];
+
+async function loadImageSet() {
+  try {
+    const raw = await readFile(join(REPO_ROOT, 'knowledge', 'image-config.json'), 'utf8');
+    const cfg = JSON.parse(raw);
+    if (Array.isArray(cfg.images) && cfg.images.length) return cfg.images;
+  } catch {
+    /* 설정 없으면 기본값 */
+  }
+  return ALL_IMAGES;
+}
 
 // ────────────────────────────────────────────────
 // CLI 파싱
@@ -125,6 +151,30 @@ function processPrompt({ keyword, steps }) {
   ].join('\n');
 }
 
+function igStoryPrompt({ title, keyword }) {
+  return [
+    `Create a 9:16 vertical Instagram Story graphic in Korean — editorial, text-forward, not an illustration.`,
+    `Large bold Korean headline in the upper-middle third (must be perfectly legible): "${title}"`,
+    `Small pill-shaped tag above the headline with text: "${keyword}"`,
+    `Leave the top 15% and bottom 20% clear of text — those areas are covered by Instagram UI.`,
+    `Bottom-center small label: "${BRAND_NAME}"`,
+    BRAND_STYLE,
+    `Single focal message, generous vertical whitespace, no people, no photographic elements.`,
+  ].join('\n');
+}
+
+function carouselCoverPrompt({ title, keyword }) {
+  return [
+    `Create a 1:1 square Instagram carousel cover in Korean — bold editorial typography, not an illustration.`,
+    `Dominant Korean headline filling the center, perfectly legible, broken across 2-3 lines: "${title}"`,
+    `Small category label at top-left in the point color: "${keyword}"`,
+    `Bottom-right corner: a small "1/N" style page indicator and the label "${BRAND_NAME}"`,
+    `Add a thin accent rule under the headline for structure.`,
+    BRAND_STYLE,
+    `Designed to stop the scroll: high contrast, no clutter, no people, no photographic elements.`,
+  ].join('\n');
+}
+
 // ────────────────────────────────────────────────
 // Gemini 호출
 // ────────────────────────────────────────────────
@@ -206,12 +256,28 @@ async function main() {
         steps: steps.length ? steps : ['리서치', '기획', '제작', '검수'],
       }),
     },
+    { name: 'ig-story', prompt: igStoryPrompt({ title, keyword }) },
+    { name: 'carousel-cover', prompt: carouselCoverPrompt({ title, keyword }) },
   ];
+
+  const wanted = args.only
+    ? String(args.only).split(',').map((x) => x.trim()).filter(Boolean)
+    : await loadImageSet();
+
+  const unknown = wanted.filter((n) => !ALL_IMAGES.includes(n));
+  if (unknown.length) {
+    console.error(`ERROR: 알 수 없는 이미지 종류: ${unknown.join(', ')}`);
+    console.error(`  사용 가능: ${ALL_IMAGES.join(', ')}`);
+    process.exit(2);
+  }
+
+  const selected = jobs.filter((j) => wanted.includes(j.name));
+  console.log(`생성 대상 ${selected.length}장: ${selected.map((j) => j.name).join(', ')}\n`);
 
   let okCount = 0;
   const errors = [];
 
-  for (const job of jobs) {
+  for (const job of selected) {
     try {
       console.log(`[generate] ${job.name} ...`);
       const buf = await generateOne(job.prompt);
@@ -225,8 +291,8 @@ async function main() {
     }
   }
 
-  console.log(`\nDone: ${okCount}/${jobs.length} images saved to ${output}`);
-  if (errors.length === jobs.length) process.exit(1);
+  console.log(`\nDone: ${okCount}/${selected.length} images saved to ${output}`);
+  if (errors.length === selected.length) process.exit(1);
 }
 
 main().catch((e) => {

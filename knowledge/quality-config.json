@@ -1,0 +1,7 @@
+{
+  "_comment": "1인 사업가용 — 짧게 자주 쓰는 것을 전제로 기준을 낮춥니다. CLAUDE.md STEP 4와 일치.",
+  "minChars": 1000,
+  "keyword": { "min": 3, "max": 8 },
+  "imageMarkerMin": 2,
+  "checks": ["charCount","keyword","imageMarker","externalLink","bannedWords"]
+}
